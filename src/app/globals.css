@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #01040a;
+    color: #e6f4fa;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #01040a;
+    color: #e6f4fa;
+    overflow-x: clip;
+    margin: 0;
+    padding: 0;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  ::selection {
+    background: rgba(34, 211, 238, 0.25);
+    color: #f0fbff;
+  }
+}
+
+/* Subtle radial abyss vignette for theatrical depth (pure CSS gradient — ultra-light on 4GB PCs) */
+.ocean-vignette {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: radial-gradient(
+    ellipse 86% 80% at 50% 48%,
+    rgba(1, 6, 14, 0) 44%,
+    rgba(1, 4, 10, 0.36) 80%,
+    rgba(0, 2, 6, 0.72) 100%
+  );
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #01040a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ocean-scroll-cue,
+  .ocean-letter-drift {
+    animation: none !important;
+  }
+}
+
+@keyframes oceanLetterDrift {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -1.6px, 0);
+  }
+}
+
+.ocean-letter-drift {
+  animation: oceanLetterDrift 6.2s ease-in-out infinite;
+}
+
+@keyframes oceanFloat {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 0.9;
+  }
+}
+
+.ocean-scroll-cue {
+  animation: oceanFloat 2.8s ease-in-out infinite;
+}
+
+.text-shadow-cinematic {
+  text-shadow:
+    0 2px 24px rgba(1, 8, 18, 0.82),
+    0 0 60px rgba(8, 145, 178, 0.22);
+}
+
+.text-shadow-subtle {
+  text-shadow: 0 1px 16px rgba(1, 6, 14, 0.9);
+}
