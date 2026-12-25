@@ -62,10 +62,12 @@ interface RayConfig {
 }
 
 const RAY_CONFIGS: RayConfig[] = [
-  // Scene 1: bright surface shafts
-  { pos: [-2.8, 3.4, -10], rot: [0.1, 0.12, -0.18], size: [7.5, 18], seed: 1.1, baseOpacity: 0.36, band: [0.0, 0.0, 0.16, 0.3] },
-  { pos: [2.4, 3.2, -13],  rot: [0.12, -0.15, 0.14], size: [9.0, 20], seed: 2.3, baseOpacity: 0.34, band: [0.0, 0.0, 0.18, 0.32] },
-  { pos: [0.2, 4.0, -16],  rot: [0.08, 0.04, -0.05], size: [11, 22],  seed: 3.7, baseOpacity: 0.28, band: [0.0, 0.0, 0.22, 0.36] },
+  // Scene 1: soft volumetric sunlight shafts fanned subtly from above the water
+  { pos: [-2.4, 5.2, -11], rot: [0.10, 0.10, -0.24], size: [6.8, 22], seed: 1.1, baseOpacity: 0.22, band: [0.0, 0.0, 0.15, 0.28] },
+  { pos: [2.6, 5.0, -13],  rot: [0.11, -0.12, 0.20], size: [7.6, 23], seed: 2.3, baseOpacity: 0.21, band: [0.0, 0.0, 0.17, 0.30] },
+  { pos: [0.3, 5.6, -15],  rot: [0.08, 0.04, -0.04], size: [9.5, 24], seed: 3.7, baseOpacity: 0.19, band: [0.0, 0.0, 0.20, 0.34] },
+  { pos: [-5.6, 4.8, -14], rot: [0.09, 0.14, -0.34], size: [5.4, 21], seed: 1.8, baseOpacity: 0.14, band: [0.0, 0.0, 0.14, 0.26] },
+  { pos: [5.8, 4.8, -15],  rot: [0.09, -0.14, 0.30], size: [5.8, 21], seed: 2.9, baseOpacity: 0.14, band: [0.0, 0.0, 0.14, 0.26] },
 
   // Scene 2: fading pelagic twilight beams
   { pos: [-3.5, 4.0, -28], rot: [0.05, 0.2, -0.15],  size: [10, 26],  seed: 4.5, baseOpacity: 0.22, band: [0.1, 0.2, 0.32, 0.44] },

@@ -13,6 +13,7 @@ import { OceanSurface } from "./OceanSurface";
 import { GodRays } from "./GodRays";
 import { Particles } from "./Particles";
 import { Whale } from "./Whale";
+import { Shark } from "./Shark";
 import { RuinsLayers } from "./RuinsLayers";
 import { AbyssCreatures } from "./AbyssCreatures";
 import { SceneBackdrops } from "./SceneBackdrops";
@@ -140,6 +141,7 @@ export function OceanCanvas({
           <OceanSurface />
           <GodRays />
           <Particles lowSpec={lowSpec} />
+          <Shark />
           <Whale />
           <RuinsLayers lowSpec={lowSpec} />
           <AbyssCreatures />

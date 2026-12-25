@@ -180,7 +180,7 @@ export interface DepthAtmosphereStop {
 }
 
 export const ATMOSPHERE_STOPS: DepthAtmosphereStop[] = [
-  { p: 0.0,  bg: "#042032", fog: "#042032", fogDensity: 0.015, rayColor: "#89ebff", rayOpacity: 0.56 },
+  { p: 0.0,  bg: "#021526", fog: "#021424", fogDensity: 0.016, rayColor: "#a2ddf0", rayOpacity: 0.48 },
   { p: 0.16, bg: "#031628", fog: "#031324", fogDensity: 0.022, rayColor: "#38bdf8", rayOpacity: 0.44 },
   { p: 0.31, bg: "#020e1c", fog: "#020c18", fogDensity: 0.013, rayColor: "#38bdf8", rayOpacity: 0.48 },
   { p: 0.44, bg: "#021122", fog: "#020f1e", fogDensity: 0.012, rayColor: "#4ae8ff", rayOpacity: 0.54 },

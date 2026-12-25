@@ -41,7 +41,7 @@ export function SceneBackdrops() {
     <group>
       <mesh position={[0, 3.8, -28]} renderOrder={-2}>
         <planeGeometry args={[104, 62]} />
-        <meshBasicMaterial ref={s1Ref} map={surfaceTex} transparent opacity={1} depthWrite={false} fog={false} />
+        <meshBasicMaterial ref={s1Ref} map={surfaceTex} color="#c4d9e8" transparent opacity={1} depthWrite={false} fog={false} />
       </mesh>
       <mesh position={[0, -2.0, -54]} renderOrder={-2}>
         <planeGeometry args={[112, 66]} />
