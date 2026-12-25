@@ -42,8 +42,16 @@ function CameraRig({ isMobile }: { isMobile: boolean }) {
   useFrame(({ clock }, delta) => {
     const dt = Math.min(delta, 0.05);
     const damp = scrollState.reducedMotion ? 1.0 : Math.min(1, dt * 7.5);
-    scrollState.smoothProgress +=
-      (scrollState.progress - scrollState.smoothProgress) * damp;
+    const rawTarget = Number.isFinite(scrollState.progress)
+      ? Math.max(0, Math.min(1, scrollState.progress))
+      : 0;
+    const prevSmooth = Number.isFinite(scrollState.smoothProgress)
+      ? scrollState.smoothProgress
+      : rawTarget;
+    scrollState.smoothProgress = Math.max(
+      0,
+      Math.min(1, prevSmooth + (rawTarget - prevSmooth) * damp)
+    );
 
     const p = scrollState.smoothProgress;
 

@@ -6,6 +6,7 @@ import { OceanCanvas } from "@/components/scene/OceanCanvas";
 import { DepthMeter } from "@/components/ui/DepthMeter";
 import { StoryOverlays } from "@/components/ui/StoryOverlays";
 import { Preloader } from "@/components/ui/Preloader";
+import { OceanAudio } from "@/components/ui/OceanAudio";
 import { SCENE_CHAPTERS, SCROLL_TRACK_VH, progressToDepth } from "@/lib/scenes";
 import { scrollState } from "@/lib/scrollState";
 
@@ -84,13 +85,14 @@ export function OceanExperience() {
   const activeProgress = reducedMotion ? scrollYProgress : smoothScroll;
 
   useMotionValueEvent(activeProgress, "change", (latest) => {
+    const safeLatest = Number.isFinite(latest) ? Math.max(0, Math.min(1, latest)) : 0;
     const prev = scrollState.progress;
-    scrollState.progress = latest;
-    scrollState.velocity = (latest - prev) * 60;
-    scrollState.depthMeters = progressToDepth(latest);
+    scrollState.progress = safeLatest;
+    scrollState.velocity = (safeLatest - prev) * 60;
+    scrollState.depthMeters = progressToDepth(safeLatest);
     for (let i = 0; i < SCENE_CHAPTERS.length; i++) {
       const ch = SCENE_CHAPTERS[i];
-      if (latest >= ch.start && latest <= ch.end) {
+      if (safeLatest >= ch.start && safeLatest <= ch.end) {
         scrollState.activeScene = i;
         break;
       }
@@ -116,6 +118,9 @@ export function OceanExperience() {
 
       {/* motion.dev-powered depth HUD */}
       <DepthMeter progress={activeProgress} />
+
+      {/* Continuous looping ocean soundtrack with minimal mute toggle */}
+      <OceanAudio />
 
       {/* motion.dev-powered editorial typography overlays */}
       <StoryOverlays
